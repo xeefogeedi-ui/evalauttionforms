@@ -13,6 +13,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Environment Variables -->
+    <script>
+        // Netlify will inject environment variables here during build
+        window.SUPABASE_URL = 'https://uqtnevqhmylhfzyeedal.supabase.co';
+        window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxdG5ldnFobXlsaGZ6eWVlZGFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3MDUxMzYsImV4cCI6MjA4OTI4MTEzNn0.0B3dJh4XiQYAl3l70Y6xkeg17dQUqp_NDAXnEAV7unU';
+    </script>
+    
     <style>
         .section { display: none; }
         .form-card { background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 20px; }
@@ -378,15 +386,14 @@
     </div>
 </div>
 
+
 <script>
     // ---------- Supabase Initialization with your credentials ----------
     const { createClient } = supabase;
     
     // Your Supabase credentials
-    const supabaseUrl = 'https://uqtnevqhmylhfzyeedal.supabase.co';
-    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxdG5ldnFobXlsaGZ6eWVlZGFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3MDUxMzYsImV4cCI6MjA4OTI4MTEzNn0.0B3dJh4XiQYAl3l70Y6xkeg17dQUqp_NDAXnEAV7unU';
-    
-    const supabaseClient = createClient(supabaseUrl, supabaseKey);
+    const supabaseUrl = window.SUPABASE_URL || 'https://uqtnevqhmylhfzyeedal.supabase.co';
+const supabaseKey = window.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxdG5ldnFobXlsaGZ6eWVlZGFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3MDUxMzYsImV4cCI6MjA4OTI4MTEzNn0.0B3dJh4XiQYAl3l70Y6xkeg17dQUqp_NDAXnEAV7unU';
 
     // ---------- Data Arrays (will be populated from Supabase) ----------
     let users = [];
